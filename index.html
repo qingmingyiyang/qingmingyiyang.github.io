@@ -59,6 +59,7 @@
   .face .pitch { margin: 26px 0 0; font: 500 clamp(18px, 1.55vw, 22px)/1.7 var(--serif); letter-spacing: .14em; color: var(--ink); }
   .face .proof { margin: 6px auto 0; max-width: 52em; font-size: 15px; line-height: 1.7; letter-spacing: .06em; color: var(--muted); }
   .face .proof i { font-style: normal; color: var(--zhu); margin: 0 .7em; }
+  .face .proof span { white-space: nowrap; }
   .badge { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1.4px solid var(--c); background: var(--paper); color: var(--c); display: grid; place-items: center; font: 600 17px/1 var(--serif); }
   .tikuan { position: absolute; z-index: 1; right: 33%; bottom: 12%; margin: 0; writing-mode: vertical-rl; height: 10.6em; font: 500 12.5px/1.3 var(--serif); letter-spacing: .12em; color: var(--dan-text); }
   .tikuan b { font-weight: 700; color: rgba(40, 52, 56, .6); }
@@ -156,10 +157,27 @@
   .entries h3 small { font: 400 15.5px/1 var(--serif); color: var(--muted); margin-left: 10px; letter-spacing: .04em; }
   .entries p { margin: 0; font-size: 18.5px; line-height: 1.95; color: var(--ink-soft); }
   .entries a { text-decoration-color: var(--c); text-underline-offset: 5px; }
+  /* 战略章里区域研究之外的项目（良品铺子）：上方一道淡线与编号步骤分开 */
+  .entries.other { margin-top: 8px; padding-top: 30px; border-top: 1px solid var(--dan); }
   .aside { margin: 6px 0 0 72px; font-size: 17.5px; line-height: 1.9; color: var(--ink-soft); }
   .plate { margin: 10px 0 34px 72px; }
   .plate svg { display: block; width: 100%; max-width: 420px; height: auto; }
   .plate figcaption { margin-top: 8px; font-size: 16px; letter-spacing: .1em; color: var(--muted); }
+  /* 条目里的真实截图：细线框与长卷照片相同，图注沿用界画图注 */
+  .shot { margin: 20px 0 4px; }
+  .shot img { display: block; width: 100%; max-width: 640px; height: auto; outline: 1px solid var(--dan); outline-offset: 5px; }
+  .shot.narrow img { max-width: 320px; }
+  .shot figcaption { margin-top: 12px; font-size: 16px; line-height: 1.7; letter-spacing: .1em; color: var(--muted); }
+  /* 三个主导项目的主要矛盾：项目名一行，下接现象、主要矛盾、解法三行，主要矛盾用章色粗体 */
+  .mao { margin: 12px 0 0; }
+  .mao > div { padding: 16px 0 14px; border-top: 1px solid var(--dan); }
+  .mao h4 { margin: 0 0 4px; font: 700 19px/1.6 var(--serif); letter-spacing: .08em; color: var(--ink); }
+  .mao h4 small { font: 400 15px/1 var(--serif); color: var(--muted); margin-left: 10px; letter-spacing: .04em; white-space: nowrap; }
+  .entries .mao p { display: grid; grid-template-columns: 4.8em minmax(0, 1fr); column-gap: 10px; margin: 2px 0 0; font-size: 17.5px; line-height: 1.85; }
+  .mao p b { font-weight: 400; font-size: 15px; letter-spacing: .1em; color: var(--muted); padding-top: 2px; }
+  .mao p span { text-wrap: pretty; }
+  .entries .mao p.key { color: var(--c); font-weight: 700; }
+  .entries .mao-note { margin: 6px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
 
   /* ---------- 题跋 ---------- */
   .tiba { position: relative; isolation: isolate; padding: 110px max(24px, calc(50% - 466px)) 110px; display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; column-gap: 48px; align-items: end; justify-items: center; text-align: center; }
@@ -213,6 +231,7 @@
     .vol { padding-top: 90px; }
     .entries li { column-gap: 16px; }
     .aside, .plate, .more { margin-left: 52px; }
+    .entries .mao p { grid-template-columns: 1fr; }
     .vol-head .logos { column-gap: 48px; }
     .mulu { padding-top: 80px; }
     .jie { padding-top: 80px; }
@@ -252,8 +271,8 @@
   <div class="face">
     <h1 id="name-h"><picture><source media="(max-width: 700px)" srcset="assets/book/title-brush-v.png"><img src="assets/book/title-brush.png" alt="熊帝权" width="723" height="231"></picture></h1>
     <p class="sub">战略分析<i>+</i><span class="hr">HR</span><i>+</i><span class="ai">AI</span>应用</p>
-    <p class="pitch"><span>去现场把问题看清楚，</span><span>再写成方案、做成工具，</span><span>交给要用的人。</span></p>
-    <p class="proof">腾讯实习做的考核出题工具用了100多次<i>·</i>汈汊湖满膏蟹品牌设计获汉川市委市政府采纳，已有企业印上包装</p>
+    <p class="pitch"><span>在调研和区域访谈中</span><span>掌握第一性原理与最小单元化法，</span><span>并运用“AI+框架+模块”的方法</span><span>流程化、标准化日常工作。</span></p>
+    <p class="proof"><span>积微每答对一题用的词元从约13.2万降到5.0万</span><i>·</i><span>腾讯实习做的考核出题工具用了100多次</span><i>·</i><span>汈汊湖满膏蟹品牌设计获汉川市委市政府采纳</span></p>
   </div>
 
   <p class="tikuan" aria-label="题款"><b>熊帝权作品集</b><span>二〇二六年秋</span></p>
@@ -270,13 +289,13 @@
         <h3>通过AI工具和HR经验，<br>为招聘赋能</h3>
         <p>先跟业务问清楚要什么人，再打磨JD、筛选、分档和跟踪。接手积压的简历，<strong>半个月清完</strong>，之后新简历当天看完。</p>
         <p class="eg"><b>例</b>JD一改，旧的匹配结论难回查，我和AI做了个招聘工作台；考核出题工具用了<strong>100多次</strong>。</p>
-        <p class="ref">见 <a href="#ch-1">壹 HR经验</a><a href="#ch-2">贰 AI应用</a></p>
+        <p class="ref">见 <a href="#ch-1">壹 HR经验</a></p>
       </article>
       <article style="--c: var(--qing)">
         <p class="type">AI应用</p>
         <h3>把个人经验沉淀成<br>可重复使用的工具和标准化流程</h3>
         <p>把工作里反复用到的做法写成规则，再和AI一起做成工具或流程：下次不用从头来，别人也能照着用。</p>
-        <p class="eg"><b>例</b>品牌调研的做法写成了AI能照着跑的流程；做了积微，让AI记住已经确认的资料，后面只补新的。</p>
+        <p class="eg"><b>例</b>积微把我对AI的每次纠正整理成带出处的方法，换一个AI助手也能接着用；品牌调研的做法写成了AI能照着跑的流程。</p>
         <p class="ref">见 <a href="#ch-2">贰 AI应用</a></p>
       </article>
       <article style="--c: var(--bi)">
@@ -292,10 +311,10 @@
   <section class="mulu" id="mulu" aria-labelledby="mulu-h">
     <h2 id="mulu-h"><img src="assets/book/title-mulu.png" alt="目录" width="390" height="140"></h2>
     <ol>
-      <li><a href="#ch-1"><span class="num">壹</span><span class="t">HR经验</span><span class="leader" aria-hidden="true"></span><span class="d"><span>半个月清完积压简历，新简历当天看完</span><small>5个招聘方向，先问清业务要什么人</small></span></a></li>
-      <li><a href="#ch-2"><span class="num">贰</span><span class="t">AI应用</span><span class="leader" aria-hidden="true"></span><span class="d"><span>出题工具用了100多次，给200多名学生出过考核题</span><small>规则我定，代码交给AI</small></span></a></li>
+      <li><a href="#ch-1"><span class="num">壹</span><span class="t">HR经验</span><span class="leader" aria-hidden="true"></span><span class="d"><span>出题工具用了100多次，给200多名学生出过考核题</span><small>5个招聘方向，先问清业务要什么人</small></span></a></li>
+      <li><a href="#ch-2"><span class="num">贰</span><span class="t">AI应用</span><span class="leader" aria-hidden="true"></span><span class="d"><span>积微每答对一题用的词元从约13.2万降到5.0万</span><small>积微与壬笺，规则我定，代码交给AI</small></span></a></li>
       <li><a href="#ch-3"><span class="num">叁</span><span class="t">调研长卷</span><span class="leader" aria-hidden="true"></span><span class="d"><span>在产区和交易市场跑了160多天</span><small>判断先到现场对一遍</small></span></a></li>
-      <li><a href="#ch-4"><span class="num">肆</span><span class="t">战略分析</span><span class="leader" aria-hidden="true"></span><span class="d"><span>汈汊湖满膏蟹品牌设计获汉川采纳，已有企业印上包装</span><small>8个品牌项目，主导5个</small></span></a></li>
+      <li><a href="#ch-4"><span class="num">肆</span><span class="t">战略分析</span><span class="leader" aria-hidden="true"></span><span class="d"><span>汈汊湖满膏蟹品牌设计获汉川采纳，已有企业印上包装</span><small>8个品牌项目主导5个，另有良品铺子咨询项目</small></span></a></li>
     </ol>
   </section>
 
@@ -307,11 +326,10 @@
       <p class="meta">腾讯 AI for HR 实习（CSIG）　2026.07–2026.09；蔚来 HR 实习　2023.11–2024.03</p>
       <p class="logos"><img class="tencent" src="assets/book/logo-tencent.png" alt="腾讯" width="401" height="54"><img class="nio" src="assets/book/logo-nio.svg" alt="蔚来" width="112" height="40"></p>
     </div>
-    <ol class="entries seq">
-      <li><span class="marks"><span class="badge">1</span></span><div><h3>需求</h3><p>对接京沪深云业务售前架构师、大客户销售、生态拓展、渠道拓展等<strong>5个招聘方向</strong>，<strong>先把业务要什么人问清楚</strong>，再打磨JD。</p></div></li>
-      <li><span class="marks"><span class="badge">2</span></span><div><h3>筛选</h3><p>完成简历筛选、电话初筛及面试协调，形成候选人去重、新增标记与<strong>A/B/C分档清单</strong>。</p></div></li>
-      <li><span class="marks"><span class="badge">3</span></span><div><h3>跟踪</h3><p>使用<strong>Excel跨表匹配、条件汇总及数据透视表</strong>支持候选人跟踪与渠道复盘。</p></div></li>
-    </ol>
+    <ul class="entries par">
+      <li><span class="marks"><span class="dot"></span></span><div><h3>考核出题工具<small>腾讯</small></h3><p>前后用了<strong>100多次</strong>，给<strong>200多名</strong>销售培训生的转正考核出过107道题，覆盖20个行业。固定题怕被摸熟，随口问又太散，所以做了明暗题卡：学生看到行业背景和任务，面试官还能看到客户的隐藏条件和追问提示。规则我定，代码主要让AI写；试用后把权限拆成项目组、面试官、学生三种。</p></div></li>
+      <li><span class="marks"><span class="dot"></span></span><div><h3>智能招聘工作台<small>腾讯</small></h3><p>对接售前架构师、大客户销售、生态及渠道拓展等<strong>5个招聘方向</strong>，先问清业务要什么人，再打磨JD、筛选、按A/B/C分档。JD一改，旧的匹配结论就难回查，我和AI做了个工作台原型，把JD版本、匹配依据和沟通纪要连在一起，招聘漏斗做成看板，自己日常在用。</p></div></li>
+    </ul>
     <figure class="plate">
       <svg viewBox="0 0 420 280" role="img" aria-label="界画：招聘案头，桌上是A、B、C三档候选人清单和一张题卡" style="fill:none;stroke:#1B1815;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round">
             <path d="M8 44 Q60 32 210 24 Q360 32 412 44 L398 56 L22 56 Z"/>
@@ -328,7 +346,7 @@
       <figcaption>招聘案头：分档清单与考核题卡</figcaption>
     </figure>
     <p class="aside">此前在蔚来汽车（重庆）做HR实习生（2023.11–2024.03），支持实习生和部分正式员工招聘。接手时简历有积压，<strong>半个月清完</strong>，之后<strong>新简历当天看完</strong>；还访谈了区域销冠兼店长，把销售行为线索写成情境问题。</p>
-    <p class="more">详情：<a href="experience.html#tencent">腾讯实习</a>、<a href="experience.html#nio">蔚来实习</a></p>
+    <p class="more">演示：<a href="projects/ai-question-tool.html">考核题卡</a>　详情：<a href="experience.html#tencent">腾讯实习</a>、<a href="experience.html#nio">蔚来实习</a></p>
   </section>
 
   <section class="vol" id="ch-2" aria-labelledby="v-ai">
@@ -336,13 +354,14 @@
       <span class="badge">贰</span>
       <h2 id="v-ai">AI应用</h2>
       <p class="claim">把个人经验沉淀成可重复使用的工具和标准化流程</p>
-      <p class="meta">考核出题工具 · 招聘工作台 · 积微 · brand-strategy-analysis</p>
+      <p class="meta">积微 · 壬笺 · brand-strategy-analysis</p>
     </div>
     <ul class="entries par">
-      <li><span class="marks"><span class="dot"></span></span><div><h3>考核出题工具<small>腾讯</small></h3><p>前后用了<strong>100多次</strong>，给<strong>200多名</strong>销售培训生的转正考核出过<strong>107道题</strong>。起因是固定题怕被摸熟，随口问又太散，所以做了<strong>明暗题卡</strong>：学生看到行业背景和任务；面试官还能看到客户的隐藏条件和追问提示，比如客户刚出过安全事件，看学生会不会主动问。规则我定，代码主要让AI写。第一版权限一刀切，我和同事试用后都觉得不好调，就拆成了项目组、面试官、学生三种。</p></div></li>
-      <li><span class="marks"><span class="dot"></span></span><div><h3>招聘工作台原型<small>腾讯</small></h3><p>JD一改，之前的匹配结论就难回查。和AI一起做了个工作台，把<strong>JD版本、匹配依据和沟通纪要</strong>连在一起，自己日常招聘在用。</p></div></li>
-      <li><span class="marks"><span class="dot"></span></span><div><h3><a href="https://github.com/qingmingyiyang/Incremind">Incremind · 积微</a><small>产品独立开发者 · 2026.06至今</small></h3><p>跟AI合作，每开一个新对话都要从头讲背景。积微替AI记住已经确认的资料，<strong>后面只补新的</strong>；每条资料都能查到从哪来。设计时读了谷歌的Titans论文，定下“只记增量”的原则；工作台、资料库、设置三个模块是和AI一起做的，自己日常在用。</p></div></li>
-      <li><span class="marks"><span class="dot"></span></span><div><h3><a href="https://github.com/qingmingyiyang/brand-strategy-analysis">brand-strategy-analysis</a><small>工作流独立开发者 · 2026.09至今</small></h3><p>我们调研过五常大米、阳澄湖大闸蟹等十几个有名的区域品牌，攒下一套做法。我把它写成<strong>AI能照着跑的流程</strong>：每一步要什么材料、做什么、交出什么、怎么检查，都写清楚了。想让没做过品牌研究的人，也能跟着走一遍。</p></div></li>
+      <li><span class="marks"><span class="dot"></span></span><div><h3><a href="https://github.com/qingmingyiyang/Incremind">Incremind · 积微</a><small>产品设计与开发 · 2026.07至今</small></h3><p>跟AI一起做研究，同一类错误常要反复纠正。积微把每次纠正整理成带出处的方法，Codex、Claude Code等AI助手都能自动载入；新资料先和已有判断逐项比对，新增和冲突由我确认后才写进长期记忆。服务用Python、FastAPI和SQLite写成，部署在阿里云ECS，日常在用。同一套48道题上，迭代后<strong>每答对一题用的词元从约13.2万降到5.0万</strong>。</p>
+        <figure class="shot"><img src="assets/book/incremind-ui.jpg" alt="积微界面四格截图：工作台把一句话拆成记住和提问，并转到对应项目回答；资料库按认识、摘要、整理稿、原件分层；设置里按用途选择模型" width="1400" height="947" loading="lazy"><figcaption>积微界面截图：工作台、资料库与设置</figcaption></figure></div></li>
+      <li><span class="marks"><span class="dot"></span></span><div><h3><a href="projects/case-library.html">壬笺</a><small>产品独立开发者 · 2026.07至今</small></h3><p>一款离线的六壬研习应用。现有应用排盘不好懂、案例容易被改、断网就用不了，我把<strong>美观易传播、结果可核验</strong>定为核心：盘面、断语和反馈排成长图，读者能在应用里核验原图。课案存进SQLite，能按盘面条件找回旧案；性能测试用trace ID串起前后台任务来定位卡顿。iOS已完成无签名Release编译，<strong>正准备上架App Store</strong>。</p>
+        <figure class="shot narrow"><img src="assets/book/renjian-home.png" alt="壬笺首页，可选择时间与地支后排盘" width="540" height="1200" loading="lazy"></figure></div></li>
+      <li><span class="marks"><span class="dot"></span></span><div><h3><a href="https://github.com/qingmingyiyang/brand-strategy-analysis">brand-strategy-analysis</a><small>工作流独立开发者 · 2026.09至今</small></h3><p>我们调研过五常大米、阳澄湖大闸蟹等十几个有名的区域品牌，攒下一套做法，我把它写成<strong>AI能照着跑的流程</strong>：以八项品牌分析原则为底，每一步要什么材料、做什么、交出什么、怎么检查都写清楚，试用中反复漏问的环节写进检查清单。拿已有调研录音实测，生成一份价值评价报告，<strong>省下约2到3周</strong>的前期摸索。</p></div></li>
     </ul>
     <figure class="plate">
       <svg viewBox="0 0 420 280" role="img" aria-label="界画：方法楼阁，上层路由，中层五个具体工作流，底座为基本单元" style="fill:none;stroke:#1B1815;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round">
@@ -361,7 +380,7 @@
           </svg>
       <figcaption>方法楼阁：品牌战略分析工作流的结构</figcaption>
     </figure>
-    <p class="more">演示：<a href="projects/ai-question-tool.html">考核题卡</a>　其他个人作品：<a href="projects/case-library.html">案例集</a>、<a href="projects/chriptmas-os.html">积微开发记录</a>、<a href="projects/meeting-memories.html">见见面</a>、<a href="projects/echo-world.html">回响世界</a></p>
+    <p class="more">详情：<a href="projects/chriptmas-os.html">积微开发记录</a>、<a href="projects/case-library.html">壬笺</a>　其他个人作品：<a href="projects/meeting-memories.html">见见面</a>、<a href="projects/echo-world.html">回响世界</a>　课程实践：<a href="experience.html#cost">模拟企业服务器成本分析</a></p>
   </section>
 
   <section class="juan" id="ch-3" aria-labelledby="juan-h">
@@ -394,17 +413,41 @@
     </div>
     <div class="case">
       <h3>汉川：缺的不是分级，是市场认的品牌</h3>
-      <p>湖北河蟹产量大，好蟹却常被运到兴化、阳澄湖，换个牌子再卖。汉川也分级，可分出来的好蟹，<strong>市场不认那个价</strong>。所以要对标阳澄湖，打造一个<strong>让人信得过、市场认可的区域公用品牌</strong>：方案让“汉川河蟹”铺开，再立一块“汈汊湖满膏蟹”的高端招牌。这项品牌设计<strong>获汉川市委市政府采纳</strong>；2026年9月，已有企业把新的品牌说法印上包装。</p>
+      <p>团队曾争论先分级还是先改渠道。对标兴化、阳澄湖后看清：好蟹常被运去换个牌子再卖，汉川分出来的好蟹，<strong>市场不认那个价</strong>。方案用区域公用品牌打底，汈汊湖满膏蟹立高端招牌，这项品牌设计<strong>获汉川市委市政府采纳</strong>；2026年9月，已有企业把新的品牌说法印上包装。</p>
     </div>
-    <p class="lead">在导师指导下累计参与<strong>8个项目</strong>，作为学生负责人<strong>主导5个</strong>，覆盖京山桥米、汉川河蟹、江夏鳜、松滋鸡等，项目平均执行周期为3个月，为湖北有关市县政府提供区域公用品牌发展的科学规划方案与决策参考。</p>
+    <p class="lead">在导师指导下累计参与<strong>8个项目</strong>，作为学生负责人<strong>主导5个</strong>；带团队实地调研<strong>160+天</strong>，覆盖14个省或直辖市、23个城市，访谈140余家企业和单位。</p>
     <ol class="entries seq">
-      <li><span class="marks"><span class="badge">1</span></span><div><h3>调研</h3><p>带领团队累计实地调研<strong>160+天</strong>，走访五常、兴化、高淳等产区及交易中心，进入80余个生产场景、140余家企业和单位，覆盖<strong>14个省或直辖市、23个城市</strong>。</p></div></li>
-      <li><span class="marks"><span class="badge">2</span></span><div><h3>分析</h3><p>结合资料与数据库检索、SPSS问卷分析及消费者访谈，开展<strong>宏观行业分析、行业竞争分析</strong>，梳理本地现状并分析优劣势，提炼关键趋势。</p></div></li>
-      <li><span class="marks"><span class="badge">3</span></span><div><h3>设计</h3><p>提出<strong>品牌未来发展方向和面向消费者的价值表达</strong>，形成涵盖政府、企业和协会的顶层设计方案与实施建议。</p></div></li>
-      <li><span class="marks"><span class="badge">4</span></span><div><h3>结果</h3><p>与团队累计产出<strong>6000余页PPT</strong>，本学年按“1+4+1”体系交付<strong>4份咨询主报告、25份专题报告</strong>；课题组成果在<strong>3次</strong>市委理论学习中心组（扩大）学习会上汇报，相关产业与企业实践获新华社等<strong>11篇媒体报道</strong>。“1+4+1”是一份总方案，四份分头落地的细案（交易中心、电商、产地场景、渠道），再加一份给市委市政府的结题汇报。</p></div></li>
+      <li><span class="marks"><span class="badge">1</span></span><div><h3>找准主要矛盾</h3><p>三个主导项目，现象和判断都来自实地调研与访谈。</p>
+        <div class="mao">
+          <div><h4>西塞桃花鳜鱼<small>主导 · 2024.10–2025.03</small></h4>
+            <p><b>现象</b><span>名气在诗里，产品定位缺依据。</span></p>
+            <p class="key"><b>主要矛盾</b><span>有文化而无产业：文化名气没有转成能卖的产品和经营场景。</span></p>
+            <p><b>解法</b><span>以文化引领产业：从消费者吃鱼也要喝汤，提出奶汤鳜鱼大单品。</span></p></div>
+          <div><h4>京山桥米<small>主导 · 2026.03–2026.06</small></h4>
+            <p><b>现象</b><span>有知名度，经营规模却长期做不大。</span></p>
+            <p class="key"><b>主要矛盾</b><span>市场竞争不充分，经营主体缺少做大的激励。</span></p>
+            <p><b>解法</b><span>竞争性授权及退出、标准化改造和渠道设计；产品分日常、高端、礼赠、大宗，分别匹配渠道。</span></p></div>
+          <div><h4>汉川河蟹<small>主导 · 2025.10–2026.03</small></h4>
+            <p><b>现象</b><span>好蟹常运到兴化、阳澄湖换牌再卖。</span></p>
+            <p class="key"><b>主要矛盾</b><span>最大公约数难找：缺一块各方都认、市场信得过的牌子。</span></p>
+            <p><b>解法</b><span>对标阳澄湖，把汉川河蟹做成各方共用的品牌；按产品分级，汈汊湖满膏蟹立高端招牌。</span></p></div>
+        </div>
+        <p class="mao-note">京山的判断来自逐环拆种植、收储、加工、渠道的成本与利润，为研究诊断，未排除全部技术因素；汉川获采纳的是汈汊湖满膏蟹品牌设计。</p></div></li>
+      <li><span class="marks"><span class="badge">2</span></span><div><h3>结果</h3><p>本学年交付<strong>4份咨询主报告、25份专题报告</strong>；课题组成果在<strong>3次</strong>市委理论学习中心组（扩大）学习会上汇报。</p>
+        <figure class="shot narrow"><img src="assets/book/study-session-report.jpg" alt="学习会报道截图：市委理论学习中心组学习会会场，报道正文写到以汉川农产品品牌建设及汉川河蟹区域公用品牌顶层设计为题的辅导报告" width="554" height="696" loading="lazy"><figcaption>学习会相关报道：汉川河蟹区域公用品牌顶层设计辅导报告</figcaption></figure></div></li>
     </ol>
-    <p class="aside">另：良品铺子战略委员会管理咨询项目（2024.10–2025.04），在导师指导下围绕供应链与通路开展<strong>4项专项研究</strong>，比较<strong>10余个竞品案例</strong>，提出原产地直采及定位建议。</p>
-    <p class="more">案例详情：<a href="experience.html#qiaomi">京山桥米</a>、<a href="experience.html#hanchuan">汉川河蟹</a>、<a href="experience.html#songzi">松滋鸡</a>、<a href="experience.html#guiyu">江夏鳜</a>、<a href="experience.html#bestore">良品铺子</a></p>
+    <ul class="entries par other">
+      <li><span class="marks"><span class="dot"></span></span><div><h3>良品铺子战略委员会管理咨询项目<small>课题组学生成员 · 2024.10–2025.04</small></h3><p>导师课题组的咨询项目。我按SCOR逐环核对<strong>4家供应商</strong>的访谈纪要，又访谈5至6位店长、看门店动线。</p>
+        <div class="mao">
+          <div>
+            <p><b>问题</b><span>新品开发成本高、反应慢；门店受量贩零食挤压。</span></p>
+            <p class="key"><b>症结</b><span>新品先按口味打样，定型后才核成本，对不上就重做。</span></p>
+            <p><b>建议</b><span>目标成本和质量标准前置到选品，按原产地定原料；门店外摆，用现场体验带动购买。</span></p>
+          </div>
+        </div>
+        <p class="mao-note">原产地选品的调查为课题组<strong>好原料才有好味道</strong>的主张提供了依据。2026年11月我走访了新开的7.0店，从入口试吃到里侧现烤现制，顾客一路边看边尝。</p></div></li>
+    </ul>
+    <p class="more">案例详情：<a href="experience.html#qiaomi">京山桥米</a>、<a href="experience.html#hanchuan">汉川河蟹</a>、<a href="experience.html#songzi">松滋鸡</a>、<a href="experience.html#guiyu">江夏鳜</a>、<a href="experience.html#bestore">良品铺子</a>；交付体系与媒体报道见<a href="experience.html#research">完整经历</a></p>
   </section>
 
   <section class="tiba" aria-labelledby="tiba-h">
